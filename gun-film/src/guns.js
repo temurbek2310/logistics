@@ -56,6 +56,7 @@ export function revolver() {
   return { root, drum, ham, trig, muzzle: new THREE.Vector3(5.8, .95, 0) };
 }
 
+export const PORT = { x: -.6, y: .48, z: .53, w: 1.6, h: .7 };
 export function shotgun() {
   const g = new THREE.Group();
   const steel = metal('#4a3a78', .2), dark = metal('#262040', .28), chrome = metal('#dfe6ff', .12), pink = lacquer('#ff2a86', .2), neon = glow('#ff3d9a', 2.6), cy = glow('#28f0ff', 2.2);
@@ -64,14 +65,37 @@ export function shotgun() {
   mesh(L.rbox(.3, 1.2, .5, .1), chrome, g, 4.7, .27, 0);
   mesh(L.rbox(5.6, .08, .16, .03), neon, g, 3.2, 1.02, 0, false);
   mesh(L.ext(L.smooth([[-2.4, .9], [-1.6, 1.12], [.5, 1.1], [.75, .8], [.75, -.4], [.4, -.62], [-1.6, -.7], [-2.4, -.4]], 90), .95, .16), steel, g);
-  both(g, h => { mesh(L.rbox(1.25, .5, .06, .1), chrome, h, -.35, .45, .47); mesh(L.rbox(1.0, .3, .06, .06), new THREE.MeshBasicMaterial({ color: '#0a0612' }), h, -.35, .45, .49);
-    for (let i = 0; i < 5; i++) { mesh(L.cyl(.13, .13, .62), pink, h, -1.75 + i * .34, -.2, .6); mesh(L.cyl(.14, .14, .2), metal('#ffcf66', .2), h, -1.75 + i * .34, -.48, .6); } 
-    mesh(L.tube([[-2.2, .78, .47], [-1.4, .92, .48], [.4, .92, .48]], .035), cy, h, 0, 0, 0, false); });
+  const bolts = [];
+  both(g, h => {
+    const slot = (w, hh, r) => { const p = new THREE.Shape(), x = w / 2, y = hh / 2; p.moveTo(-x + r, -y); p.lineTo(x - r, -y); p.absarc(x - r, -y + r, r, -Math.PI / 2, 0); p.lineTo(x, y - r); p.absarc(x - r, y - r, r, 0, Math.PI / 2); p.lineTo(-x + r, y); p.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); p.lineTo(-x, -y + r); p.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5); return p; };
+    const f = slot(1.86, .92, .24); f.holes.push(new THREE.Path(slot(PORT.w, PORT.h, .17).getPoints(8).reverse())); mesh(L.ext(f, .16, .04), chrome, h, PORT.x, PORT.y, .53);
+    mesh(new THREE.ShapeGeometry(slot(PORT.w, PORT.h, .17)), new THREE.MeshBasicMaterial({ color: '#0a0612' }), h, PORT.x, PORT.y, .485, false);
+    const bolt = new THREE.Group(); h.add(bolt); bolts.push(bolt); mesh(L.rbox(PORT.w + .06, PORT.h + .04, .05, .02), steel, bolt, PORT.x, PORT.y, .515); for (let i = 0; i < 4; i++) mesh(L.rbox(.05, .4, .05, .02), chrome, bolt, PORT.x - .45 + i * .12, PORT.y, .55); mesh(L.cylZ(.09, .11, .3), chrome, bolt, PORT.x + .5, PORT.y, .68);
+    for (let i = 0; i < 5; i++) { mesh(L.cyl(.13, .13, .62), pink, h, -1.75 + i * .34, -.3, .6); mesh(L.cyl(.14, .14, .2), metal('#ffcf66', .2), h, -1.75 + i * .34, -.58, .6); } 
+    mesh(L.tube([[-2.2, .84, .47], [-1.6, 1.0, .46], [.5, 1.0, .46]], .035), cy, h, 0, 0, 0, false); });
   const pump = new THREE.Group(); g.add(pump); mesh(L.cylX(.58, .58, 1.9), pink, pump, 2.6, -.1, 0);
   for (let i = 0; i < 7; i++) mesh(new THREE.TorusGeometry(.58, .07, 12, 40).rotateY(Math.PI / 2), pink, pump, 1.85 + i * .25, -.1, 0);
   mesh(L.tube([[.3, -.6], [.3, -1.2], [-.3, -1.42], [-.95, -1.2], [-1.05, -.6]], .1), steel, g);
   mesh(L.ext(L.smooth([[-.3, -.5], [-.1, -.5], [-.14, -.85], [0, -1.12], [-.22, -1.0]]), .18, .04), chrome, g);
   mesh(L.ext(L.smooth([[-2.2, .8], [-2.1, -.55], [-2.7, -1.0], [-3.6, -.95], [-6.0, -1.75], [-6.15, -.2], [-6.05, .35], [-3.6, .45], [-2.8, .7]], 100), .8, .24, 6), pink, g);
   mesh(L.ext(L.poly([[-6.4, .4], [-6.0, .42], [-6.1, -1.8], [-6.5, -1.85]]), .74, .1), chrome, g);
-  const root = new THREE.Group(); root.add(g); return { root, pump };
+  const root = new THREE.Group(); root.add(g); return { root, pump, bolts };
+}
+
+export function smg() {
+  const g = new THREE.Group();
+  const steel = metal('#5d7f86', .22), dark = metal('#233a40', .3), brassy = metal('#ffb545', .2), org = lacquer('#ff6a1a', .22), neon = glow('#ffb02e', 2.6), red = glow('#ff3020', 2.4);
+  mesh(L.ext(L.smooth([[-2.6, .75], [-2.3, 1.0], [1.7, 1.0], [2.0, .8], [2.0, .1], [1.7, -.15], [-2.3, -.2], [-2.6, .1]], 90), .95, .14), steel, g);
+  mesh(L.cylX(.44, .44, 2.3), dark, g, 3.0, .45, 0); for (let i = 0; i < 4; i++) for (let k = 0; k < 6; k++) { const a = k * TAU / 6; const v = mesh(L.rbox(.3, .06, .15, .03), neon, g, 2.3 + i * .46, .45 + Math.sin(a) * .43, Math.cos(a) * .43, false); v.rotation.x = -a + Math.PI / 2; }
+  mesh(L.cylX(.3, .3, .5), steel, g, 4.3, .45, 0); mesh(L.cylX(.42, .36, .6), brassy, g, 4.75, .45, 0); mesh(L.cylX(.22, .22, .06), new THREE.MeshBasicMaterial({ color: '#040606' }), g, 5.04, .45, 0);
+  const drum = new THREE.Group(); drum.position.set(.95, -1.25, 0); g.add(drum); mesh(L.cylZ(1.02, 1.02, 1.0, 56), org, drum); for (const q of [-1, 1]) { mesh(new THREE.TorusGeometry(.86, .07, 12, 56), brassy, drum, 0, 0, q * .5); mesh(L.cylZ(.28, .28, .12), brassy, drum, 0, 0, q * .53); for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; mesh(new THREE.SphereGeometry(.1, 14, 10), brassy, drum, Math.cos(a) * .57, Math.sin(a) * .57, q * .5); } }
+  mesh(L.rbox(.9, .5, .7, .08), dark, g, .95, -.25, 0);
+  mesh(L.ext(L.smooth([[-1.7, -.1], [-.85, -.1], [-1.0, -.9], [-1.25, -1.9], [-1.95, -1.85], [-1.95, -1.0]]), .72, .18, 6), org, g);
+  mesh(L.tube([[-.9, -.3], [-.75, -.95], [-.3, -1.0], [-.1, -.3]], .08), steel, g); mesh(L.ext(L.smooth([[-.6, -.15], [-.42, -.15], [-.4, -.5], [-.28, -.75], [-.46, -.68]]), .16, .04), brassy, g);
+  mesh(L.ext(L.smooth([[2.5, .1], [3.15, .1], [3.05, -1.2], [2.6, -1.25]]), .6, .16, 5), org, g);
+  mesh(L.tube([[-2.4, .7], [-3.6, .75], [-5.0, .7], [-5.3, .2], [-5.2, -1.2], [-4.9, -1.35], [-4.6, -.6], [-3.6, -.1], [-2.5, .1]], .12), steel, g); mesh(L.rbox(.35, 1.9, .7, .15), org, g, -5.3, -.35, 0);
+  mesh(L.rbox(3.4, .14, .4, .05), dark, g, -.3, 1.08, 0); mesh(L.rbox(.7, .5, .5, .1), dark, g, -.6, 1.35, 0); mesh(L.cylX(.17, .17, .74), red, g, -.6, 1.4, 0, false);
+  const bolt = mesh(L.cylZ(.1, .1, 1.5), brassy, g, .4, .62, 0);
+  both(g, h => { mesh(L.tube([[-2.3, .8, .47], [-.5, .84, .48], [1.7, .8, .47]], .035), neon, h, 0, 0, 0, false); mesh(L.rbox(1.1, .3, .06, .06), dark, h, .7, .5, .47); });
+  const root = new THREE.Group(); root.add(g); return { root, drum, bolt };
 }

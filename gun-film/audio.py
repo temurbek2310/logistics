@@ -1,6 +1,6 @@
-"""Soundtrack in code, no samples. 140 BPM, 18 beats. Every cue sits on the beat number used in the picture."""
+"""Soundtrack in code, no samples. 140 BPM, 30 beats. Every cue sits on the beat number used in the picture."""
 import numpy as np, wave, sys
-SR=48000; B=60/140; N=int(18*B*SR)+1; rs=np.random.default_rng(4); L=np.zeros((N,2)); wet=np.zeros((N,2)); mus=np.zeros((N,2))
+SR=48000; B=60/140; N=int(30*B*SR)+1; rs=np.random.default_rng(4); L=np.zeros((N,2)); wet=np.zeros((N,2)); mus=np.zeros((N,2))
 t_=lambda d: np.arange(int(d*SR))/SR
 def put(bus,x,b,g=1,pan=0):
     i=int(b*B*SR); x=x[:max(0,N-i)]; bus[i:i+len(x),0]+=x*g*np.sqrt((1-pan)/2)*1.41; bus[i:i+len(x),1]+=x*g*np.sqrt((1+pan)/2)*1.41
@@ -58,6 +58,36 @@ for b in (14,15,16,17): put(mus,kick(),b,.85)
 for b in (15,17): put(mus,filt(nz(.2),hi=900)*np.exp(-t_(.2)*20),b,.45)
 for i in range(8): put(mus,bass((38,38,38,41,36,36,33,36)[i],.17),14.25+i*.5,.42); put(mus,filt(nz(.07),hi=7500)*np.exp(-t_(.07)*50),14.5+i*.5,.22)
 for i,m in enumerate((74,77,81,86)): put(L,pluck(m,.3,7000),14.4+i*.12,.22)
+# --- loading, invaders, two blasts
+for b in (16,16.5): put(L,whoosh(.3,.9),b-.65,.5,-.4 if b==16 else .4); put(L,clack(),b-.03,1.6); put(L,kick(),b,.5)
+for i in range(4):                                                                         # invader march, four notes down
+    b=17+i*.5; x=np.sign(np.sin(2*np.pi*hz((45,43,41,40)[i])*t_(.13)))*np.exp(-t_(.13)*9); put(L,filt(x,lo=1400),b+.25,.55)
+put(L,whoosh(.35,.6),17.2,.6)
+for i in range(6): put(L,filt(np.sign(np.sin(2*np.pi*hz(74+i*2)*t_(.05))),lo=5000)*np.exp(-t_(.05)*30),18.25+i*.1,.1)
+def boom(b,g):
+    put(L,shot(1.7),b,1.15*g); put(L,sweep(120,30,.9,7)*np.exp(-t_(.9)*3.5),b,.8*g); put(wet,shot(),b,.7)
+    for i in range(60): q=b+.1+rs.exponential(.45); m=74+int(rs.choice([0,3,5,7,10,12,15,17,19])); d=.07; put(L,filt(np.sign(np.sin(2*np.pi*hz(m)*t_(d))),lo=6500)*np.exp(-t_(d)*45),q,.13*np.exp(-(q-b)*.9),rs.uniform(-.9,.9))
+boom(19,1); put(L,clack(),19.85,1.5); put(L,clack(),20.25,1.8)
+for i in range(9): put(L,filt(np.sin(2*np.pi*(hz(81)+25*np.sin(2*np.pi*31*t_(.08)))*t_(.08)),lo=4000)*np.hanning(int(.08*SR)),20.05+i*.1,.16)  # trembling survivor
+for i,m in enumerate((81,79,76)): put(L,pluck(m,.2,6000),20.45+i*.12,.25)                     # white flag
+boom(21,1.05)
+for b in (21.75,22,22.5,23): put(mus,kick(),b,.75)
+for i in range(6): put(mus,bass((38,38,41,36,33,36)[i],.17),21.75+i*.25,.36)
+for i in range(8): b=21.75+i*.2; put(mus,pluck((74,77,81,86,84,81,77,74)[i],.3,5000),b,.2,(-1)**i*.5)
+put(L,whoosh(.5,.6),22.2,.45)
+put(L,clack(),23.3,1.3); put(L,clack(),23.48,1.8); put(L,filt(nz(.6),hi=3000)*np.exp(-t_(.6)*6),23.5,.3); put(L,whoosh(.45,.55,lo=500,hi=2800),23.52,.8)
+for i in range(4): put(L,np.sin(2*np.pi*(3100+i*240)*t_(.12))*np.exp(-t_(.12)*35),24.2+i*.22,.14*(1-i*.2),.5)   # shell tinkles away
+put(L,whoosh(2.4*B,.66),23.95,1.15)
+# --- alley: rain and a slow, heavy half-time beat
+d=5.2*B; t=t_(d); r_=np.stack([filt(nz(d),hi=1800),filt(nz(d),hi=1800)],1)*np.minimum(1,t/(1.1*B))[:,None]**2; i0=int(24.6*B*SR); r_=r_[:N-i0]; L[i0:i0+len(r_)]+=r_*.075
+for i in range(70): b=25.3+rs.random()*4.6; put(L,np.sin(2*np.pi*rs.uniform(900,2600)*t_(.03))*np.exp(-t_(.03)*160),b,.05,rs.uniform(-.9,.9))
+for b in (26,26.75,28,28.75): put(mus,kick(),b,.95)
+for b in (27,29): x=filt(nz(.35),hi=700)*np.exp(-t_(.35)*13); put(mus,x,b,.55); put(wet,x,b,.3)
+for i in range(16): put(mus,filt(nz(.05),hi=7000)*np.exp(-t_(.05)*80),26+i*.25,.1+.08*(i%4==2),.3)
+for b,m,q in ((26,31,.6),(26.75,31,.25),(27.5,34,.3),(28,29,.6),(28.75,29,.25),(29.5,30,.2)): put(mus,bass(m,q),b,.6)
+for b,m in ((26,67),(26.5,70),(27.25,74),(28,65),(28.5,70),(29.25,72)): x=pluck(m,.9,1500); put(mus,x,b,.3,-.3); put(wet,x,b,.3,.4)
+for b in (27.03,27.53): put(L,click(1900,.06),b,.7)
+put(L,clack(),27.88,1.2); put(L,clack(),28.25,1.4)
 put(L,clack(),15.02,1.5); put(L,whoosh(.12,.5),15.05,.5); put(L,clack(),15.62,1.8)               # chk-chk
 # room
 n=int(1.6*SR); ir=rs.normal(size=(n,2))*np.exp(-np.arange(n)/SR*4.2)[:,None]; m=N+n; F=lambda x:np.fft.rfft(x,m,axis=0)
