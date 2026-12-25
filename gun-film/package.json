@@ -1,0 +1,1 @@
+{"name":"gun-film","private":true,"type":"module","scripts":{"render":"node render.mjs"},"dependencies":{"@fontsource/bungee":"^5.3.1","@fontsource/rye":"^5.3.1","three":"^0.188.0"}}
