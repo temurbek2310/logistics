@@ -13,13 +13,15 @@ Scroll, and a crane loads a container, the truck pulls away and the services rol
 
 <br>
 
+### [▶&nbsp; View the live site](https://temurbek2310.github.io/logistics/)
+
 ![HTML5](https://img.shields.io/badge/HTML5-111111?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-111111?style=flat-square&logo=css&logoColor=white)
 ![Vanilla JavaScript](https://img.shields.io/badge/JavaScript-vanilla-2f63ff?style=flat-square&logo=javascript&logoColor=white&labelColor=111111)
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2f63ff?style=flat-square&labelColor=111111)
 ![Build step: none](https://img.shields.io/badge/build_step-none-2f63ff?style=flat-square&labelColor=111111)
 
-[About](#about) · [Services](#services) · [Features](#features) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Customise](#customise) · [Deploy](#deploy)
+[About](#about) · [The film](#the-film) · [Services](#services) · [Features](#features) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Customise](#customise) · [Deploy](#deploy)
 
 </div>
 
@@ -35,6 +37,20 @@ The whole page is **a single `index.html` file** with its styles, script and fon
 |:---:|:---:|:---:|
 | <img src="docs/images/desktop-load.webp" alt="A reach stacker lowers a blue container onto a truck"> | <img src="docs/images/desktop-head.webp" alt="The truck in front of giant lettering, with the headline below"> | <img src="docs/images/desktop-cards.webp" alt="Service cards for air, ocean, customs, warehousing and project cargo"> |
 | Scrolling moves the film frame by frame | The truck drives past the giant title | Five services slide in and light up |
+
+## The film
+
+A 4-second, 1080p clip drives the first half of the page. The visitor's scrolling moves it forwards and backwards, frame by frame.
+
+<div align="center">
+<img src="docs/images/film.webp" width="860" alt="The film: a reach stacker lifts a container and sets it on a truck, which is left ready to go">
+<br>
+<sub><a href="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/409763c0-95f4-49d3-a601-dc564d55072b.mp4">Watch the full-resolution video (MP4)</a></sub>
+</div>
+
+### Storyboard
+
+<img src="docs/images/film-storyboard.webp" width="100%" alt="Six frames from the film, in order from left to right and top to bottom">
 
 ## Services
 
@@ -139,13 +155,11 @@ Everything lives in `index.html`.
 
 ## Deploy
 
-It is a static page, so any web host works. With GitHub Pages:
+**Live now:** <https://temurbek2310.github.io/logistics/>
 
-1. Open **Settings → Pages**.
-2. Under **Source**, choose **Deploy from a branch**.
-3. Select **main** and **/ (root)**, then **Save**.
+The site is hosted on GitHub Pages from the `main` branch, so every change merged into `main` is published automatically, usually within a few minutes.
 
-The site will be published at `https://temurbek2310.github.io/logistics/`.
+It is a static page, so any other host works too. On **Vercel**, import the repository, set **Framework Preset** to **Other** and leave the build command empty.
 
 ## Before launch
 
