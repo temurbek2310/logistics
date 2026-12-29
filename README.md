@@ -124,6 +124,7 @@ flowchart LR
 ```text
 logistics/
 ├── index.html        the complete site: markup, styles, script and fonts
+├── og-image.jpg     preview shown when the link is shared (1200 × 630)
 ├── README.md
 └── docs/
     ├── icons/        service icons used in this README
@@ -139,6 +140,7 @@ Everything lives in `index.html`.
 | Brand colours | `--ink`, `--cobalt` and `--giant` in `:root` |
 | Headline and services | The `.lead` block and the `.card` articles |
 | Film | `MEDIA`, `SRC_1080` and `SRC_720` in the script, and the video's `poster` |
+| Link preview | The `og:` and `twitter:` tags in `<head>`, and `og-image.jpg`. If the site moves, update their absolute URLs and the canonical link |
 | Length of the film act | `A`, in screens of scrolling |
 | Fit for a new film | `EDGE`, `LINE` and `SETTLED`, which align the page with the footage |
 
